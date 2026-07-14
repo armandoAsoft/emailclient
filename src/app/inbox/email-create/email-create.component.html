@@ -1,0 +1,10 @@
+<button (click)="showModal.set(true)" class="ui button inverted primary fluid">
+  Compose
+</button>
+
+@if(showModal()) {
+  <app-modal (dismiss)="showModal.set(false)">
+    <div modalTitle>Compose</div>
+    <app-email-form (emailSubmit)="onSubmit($event)" [email]="email"></app-email-form>
+  </app-modal>
+}

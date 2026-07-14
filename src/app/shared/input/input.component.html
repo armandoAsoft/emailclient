@@ -1,0 +1,50 @@
+<div class="field">
+  <label>{{label()}}</label>
+
+  @switch (controlType()) {
+    @case ('input') {
+      <input [type]="inputType()" [formControl]="control()">
+    }
+    @case ('textarea') {
+      <textarea [formControl]="control()"></textarea>
+    }
+  }
+
+  @if (showErrors()) {
+    <div class="ui pointing red basic label">
+      @if (control().errors?.['required']) {
+        <p>Value is required</p>
+      }
+      @if (control().errors?.['email']) {
+        <p>Enter a valid email</p>
+      }
+      @if (control().errors?.['minlength']) {
+        <p>
+          Value you entered is
+          {{control().errors?.['minlength'].actualLength}}
+          characteres long, but it must be at least 
+          {{control().errors?.['minlength'].requiredLength}}
+          characteres.
+        </p>
+      }
+      @if (control().errors?.['maxlength']) {
+        <p>
+          Value you entered is
+          {{control().errors?.['maxlength'].actualLength}}
+          characteres long, but it cannot be longer than 
+          {{control().errors?.['maxlength'].requiredLength}}
+          characteres.
+        </p>
+      }
+      @if (control().errors?.['pattern']) {
+        <p>Invalid format</p>
+      }
+      @if (control().errors?.['nonUniqueUsername']) {
+        Username is taken
+      }
+      @if(control().errors?.['noConnection']) {
+        <p>Cant't tell if username is taken</p>
+      }
+    </div>
+  }
+</div>

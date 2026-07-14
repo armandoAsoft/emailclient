@@ -1,0 +1,17 @@
+<h3>Sign In</h3>
+<form class="ui form" [formGroup]="authForm" (ngSubmit)="onSubmit()">
+  <app-input inputType="text" label="Username" [control]="usernameControl"></app-input>
+  <app-input inputType="password" label="Password" [control]="passwordControl"></app-input>
+
+  @if(authForm.errors) {
+    <div class="ui red basic label">
+      @if (authForm.errors['credentials']) {
+        <p>Invalid username or password</p>
+      }
+    </div>
+  }
+
+  <div>
+    <button class="ui submit button primary">Submit</button>
+  </div>
+</form>

@@ -1,0 +1,8 @@
+<form (ngSubmit)="onSubmit()" class="ui form" [formGroup]="emailForm">
+  <app-input inputType="email" label="To" [control]="getControl('to')"></app-input>
+  <app-input inputType="email" label="from" [control]="getControl('from')"></app-input>
+  <app-input inputType="text" label="subject" [control]="getControl('subject')"></app-input>
+  <app-input inputType="text" label="Content" [control]="getControl('text')" controlType="textarea"></app-input>
+
+  <button class="ui button primary">Send</button>
+</form>

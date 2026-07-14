@@ -1,0 +1,15 @@
+<button [disabled]="noReply()" (click)="showModal.set(true)" class="ui button primary">
+  @if (noReply()) {
+    No Replay
+  } @else {
+    Reply
+  }
+</button>
+
+@if (showModal()) {
+  <app-modal (dismiss)="showModal.set(false)">
+    <div modalTitle>Reply</div>
+
+    <app-email-form [email]="emailReply()" (emailSubmit)="onSubmit($event)"></app-email-form>
+  </app-modal>
+}
