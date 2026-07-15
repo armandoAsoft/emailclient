@@ -1,5 +1,6 @@
+import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { computed, effect, inject, Injectable, signal } from '@angular/core';
+import { inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import { tap } from 'rxjs';
 
 interface UsernameAvailableResponse {
@@ -27,12 +28,19 @@ interface SignedinResponse {
 export class AuthService {
   private http = inject(HttpClient);
   private rootUrl = 'https://api.angular-email.com/auth';
+  private platformId = inject(PLATFORM_ID);
 
   private user = signal('');
   username = this.user.asReadonly();
 
   private isSignedin = signal(false);
   signedin = this.isSignedin.asReadonly();
+
+  constructor() {
+    if (isPlatformBrowser(this.platformId)) {
+      this.isSignedin.set(!!localStorage.getItem('token'));
+    }
+  }
 
   usernameAvailable(username: string) {
     return this.http.post<UsernameAvailableResponse>(`${this.rootUrl}/username`, { username: username });
@@ -44,6 +52,9 @@ export class AuthService {
       credentials
     ).pipe(
       tap((response) => {
+        if(isPlatformBrowser(this.platformId)) {
+          localStorage.setItem('token', 'true');
+        }
         this.isSignedin.set(true);
         this.user.set(response.username);
       })
@@ -53,6 +64,9 @@ export class AuthService {
   checkAuth() {
     return this.http.get<SignedinResponse>(`${this.rootUrl}/signedin`).pipe(
       tap((response) => {
+        if(isPlatformBrowser(this.platformId)) {
+          localStorage.setItem('token', response.authenticated.toString());
+        }
         this.isSignedin.set(response.authenticated);
         this.user.set(response.username);
       })
@@ -62,6 +76,9 @@ export class AuthService {
   signout() {
     return this.http.post(`${this.rootUrl}/signout`, {}).pipe(
       tap(response => {
+        if(isPlatformBrowser(this.platformId)) {
+          localStorage.removeItem('token');
+        }
         this.isSignedin.set(false);
       })
     );
@@ -70,6 +87,9 @@ export class AuthService {
   signin(credentials: Partial<Credentials>) {
     return this.http.post<Credentials>(`${this.rootUrl}/signin`, credentials).pipe(
       tap((response) => {
+        if(isPlatformBrowser(this.platformId)) {
+          localStorage.setItem('token', 'true');
+        }
         this.isSignedin.set(true);
         this.user.set(response.username);
       })

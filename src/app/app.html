@@ -2,7 +2,7 @@
   <div class="ui secondary pointing menu">
     <a routerLink="/" class="item">Angular Email</a>
     <div class="right menu">
-      @if(signedin()) {
+      @if(signedin()) { 
         <a class="ui item" routerLink="/inbox" routerLinkActive="active">Inbox</a>
         <a class="ui item" routerLink="/signout" routerLinkActive="active">Sign Out</a>
       } @else {

@@ -37,7 +37,6 @@ export class EmailFormComponent implements OnInit {
       return;
     }
 
-    // console.log(this.emailForm.getRawValue());
     this.emailSubmit.emit(this.emailForm.getRawValue())
   }
 }

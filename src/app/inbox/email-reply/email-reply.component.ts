@@ -1,9 +1,8 @@
-import { Component, computed, effect, inject, input, OnChanges, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { ModalComponent } from "../../shared/modal/modal.component";
 import { EmailFormComponent } from "../email-form/email-form.component";
 import { Email } from '../email';
 import { EmailService } from '../email.service';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-email-reply',

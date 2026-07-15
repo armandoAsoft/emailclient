@@ -5,7 +5,7 @@ export const routes: Routes = [
   {
     path: 'inbox',
     loadChildren: () => import('./inbox/inbox.routing').then(r => r.InboxRoutes),
-    // canMatch: [authGuard]
+    // canActivate: [authGuard]
   },
   {
     path: 'signout',

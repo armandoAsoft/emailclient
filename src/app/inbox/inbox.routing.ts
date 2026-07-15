@@ -1,5 +1,6 @@
 import { Routes } from "@angular/router";
 import { emailResolver } from "./email-resolver";
+import { authGuard } from "../auth/auth-guard";
 
 export const InboxRoutes: Routes = [
   {
@@ -13,13 +14,19 @@ export const InboxRoutes: Routes = [
       {
         path: ':id',
         loadComponent: () => import('./email-show/email-show.component').then(m => m.EmailShowComponent),
+        canActivate: [authGuard],
         resolve: {
           email: emailResolver
         }
       },
       {
         path: '',
-        loadComponent: () => import('./placeholder/placeholder.component').then(m => m.PlaceholderComponent)
+        loadComponent: () => import('./placeholder/placeholder.component').then(m => m.PlaceholderComponent),
+        canActivate: [authGuard]
+      },
+      {
+        path: '**',
+        redirectTo: 'not-found'
       }
     ]
   },
